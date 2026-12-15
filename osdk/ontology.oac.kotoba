@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-public-fund
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.publicfund.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-public-fund")
+  (:iri-base "https://itonami.cloud/ns/public-fund#")
+
+  (class :public-fund/FundCampaign
+    (:extends [:kotoba/Resource])
+    (:implements [:public-fund/DomainGovernedArtifact])
+    (:primary-key :public-fund/entityId)
+    (:required [:public-fund/entityId :public-fund/campaignTitle :public-fund/cofogClassification :public-fund/isicRev5Code :public-fund/apqcProcessCode :public-fund/targetAmountCredits :public-fund/currentPledgedCredits])
+    (:invariant "A campaign in closed status must not accept new pledges or disbursement requests.")
+    (:meaning "Governs the state machine of a fund campaign from draft through active to closed."))
+
+  (class :public-fund/PledgeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:public-fund/DomainGovernedArtifact])
+    (:primary-key :public-fund/entityId)
+    (:required [:public-fund/entityId :public-fund/pledgerId :public-fund/pledgeAmountCredits :public-fund/pledgeSource :public-fund/pledgeTimestamp :public-fund/isConfirmed])
+    (:invariant "The sum of confirmed pledges for a campaign must not exceed the total credits available on the ledger at time of recording.")
+    (:meaning "Ensures every pledge record is backed by a verifiable credit balance on the credits ledger."))
+
+  (class :public-fund/EligibilityRule
+    (:extends [:kotoba/Resource])
+    (:implements [:public-fund/DomainGovernedArtifact])
+    (:primary-key :public-fund/entityId)
+    (:required [:public-fund/entityId :public-fund/ruleName :public-fund/ruleExpression :public-fund/isActive :public-fund/createdTimestamp])
+    (:invariant "A disbursement request cannot transition to approved status if any active eligibility rule evaluates to false.")
+    (:meaning "Guarantees that no disbursement is approved unless all active eligibility rules for the campaign are satisfied."))
+
+  (class :public-fund/DisbursementRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:public-fund/DomainGovernedArtifact])
+    (:primary-key :public-fund/entityId)
+    (:required [:public-fund/entityId :public-fund/requesterId :public-fund/requestedAmountCredits :public-fund/reviewStatus :public-fund/submittedTimestamp :public-fund/approvedTimestamp])
+    (:invariant "Audit trail entries are append-only; no entry may be modified or deleted after creation.")
+    (:meaning "Preserves the integrity and non-repudiation of all lifecycle events recorded in the audit trail."))
+
+  (class :public-fund/AuditTrailEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:public-fund/DomainGovernedArtifact])
+    (:primary-key :public-fund/entityId)
+    (:required [:public-fund/entityId :public-fund/actorId :public-fund/eventType :public-fund/eventTimestamp :public-fund/payloadHash])
+    (:invariant "The sum of allocation percentages across all active destinations for a campaign must equal exactly 10.0.")
+    (:meaning "Manages the routing of auto-allocated credits from the credits ledger to designated fund destinations."))
+
+  (class :public-fund/FundDestination
+    (:extends [:kotoba/Resource])
+    (:implements [:public-fund/DomainGovernedArtifact])
+    (:primary-key :public-fund/entityId)
+    (:required [:public-fund/entityId :public-fund/destinationName :public-fund/allocationPercentage :public-fund/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A selectable destination for auto-routed 10% credit allocations from the credits ledger."))
+
+  (relation :public-fund/campaignHasPledges
+    (:from :public-fund/FundCampaign)
+    (:to :public-fund/PledgeRecord)
+    (:foreign-key :public-fund/entityId))
+
+  (relation :public-fund/campaignHasEligibilityRules
+    (:from :public-fund/FundCampaign)
+    (:to :public-fund/EligibilityRule)
+    (:foreign-key :public-fund/entityId))
+
+  (relation :public-fund/disbursementRequestBelongsToCampaign
+    (:from :public-fund/DisbursementRequest)
+    (:to :public-fund/FundCampaign)
+    (:foreign-key :public-fund/entityId))
+
+  (relation :public-fund/campaignHasAuditEntries
+    (:from :public-fund/FundCampaign)
+    (:to :public-fund/AuditTrailEntry)
+    (:foreign-key :public-fund/entityId))
+
+  (relation :public-fund/campaignRoutesToDestinations
+    (:from :public-fund/FundCampaign)
+    (:to :public-fund/FundDestination)
+    (:foreign-key :public-fund/entityId))
+
+  (action :public-fund/launch-fund-campaign
+    (:target :public-fund/FundCampaign)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a draft campaign to active status, making it publicly visible and accepting pledges."))
+
+  (action :public-fund/record-pledge
+    (:target :public-fund/PledgeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new pledge record linked to a campaign, validating against the credits ledger balance."))
+
+  (action :public-fund/approve-disbursement
+    (:target :public-fund/DisbursementRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a pending disbursement request after eligibility rule evaluation, triggering credit transfer."))
+
+  (action :public-fund/reject-disbursement
+    (:target :public-fund/DisbursementRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Rejects a pending disbursement request with a reason code, recording the decision in the audit trail."))
+
+  (action :public-fund/close-fund-campaign
+    (:target :public-fund/FundCampaign)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Closes an active campaign, preventing new pledges and finalizing remaining disbursements."))
+
+  (action :public-fund/activate-fund-destination
+    (:target :public-fund/FundDestination)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables a fund destination to receive auto-routed credit allocations from the credits ledger."))
+
+)
