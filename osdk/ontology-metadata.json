@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-fund-destination": {
       "apiName": "activate-fund-destination",
-      "description": "Enables a fund destination to receive auto-routed credit allocations from the credits ledger.",
+      "description": "Activates a fund destination to receive auto-routed allocations from the common fund pool.",
       "displayName": "Activate Fund Destination",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "allocationPercentage": {
           "dataType": {
             "type": "double"
@@ -18,6 +27,15 @@
           "description": "",
           "displayName": "AllocationPercentage",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -127,6 +145,24 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -151,7 +187,7 @@
     },
     "approve-disbursement": {
       "apiName": "approve-disbursement",
-      "description": "Approves a pending disbursement request after eligibility rule evaluation, triggering credit transfer.",
+      "description": "Approves a pending disbursement request after eligibility rule validation, recording the approval timestamp.",
       "displayName": "Approve Disbursement",
       "operations": [
         {
@@ -160,12 +196,21 @@
         }
       ],
       "parameters": {
-        "approvedTimestamp": {
+        "approvedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ApprovedTimestamp",
+          "displayName": "ApprovedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -258,12 +303,39 @@
             }
           }
         },
-        "requestedAmountCredits": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RequestedAmountCredits",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "purposeDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PurposeDescription",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requestedAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RequestedAmount",
           "required": true,
           "typeClasses": []
         },
@@ -276,21 +348,21 @@
           "required": true,
           "typeClasses": []
         },
-        "reviewStatus": {
+        "status": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewStatus",
-          "required": true,
+          "displayName": "Status",
+          "required": false,
           "typeClasses": []
         },
-        "submittedTimestamp": {
+        "submittedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "SubmittedTimestamp",
+          "displayName": "SubmittedAt",
           "required": false,
           "typeClasses": []
         },
@@ -318,7 +390,7 @@
     },
     "close-fund-campaign": {
       "apiName": "close-fund-campaign",
-      "description": "Closes an active campaign, preventing new pledges and finalizing remaining disbursements.",
+      "description": "Closes an active campaign, preventing new pledges and triggering final settlement of outstanding disbursements.",
       "displayName": "Close Fund Campaign",
       "operations": [
         {
@@ -336,21 +408,30 @@
           "required": false,
           "typeClasses": []
         },
-        "campaignTitle": {
+        "campaignName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CampaignTitle",
+          "displayName": "CampaignName",
           "required": true,
           "typeClasses": []
         },
-        "cofogClassification": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CofogClassification",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cofogCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CofogCode",
           "required": true,
           "typeClasses": []
         },
@@ -363,12 +444,12 @@
           "required": true,
           "typeClasses": []
         },
-        "currentPledgedCredits": {
+        "currentPledged": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "CurrentPledgedCredits",
+          "displayName": "CurrentPledged",
           "required": false,
           "typeClasses": []
         },
@@ -452,21 +533,39 @@
             }
           }
         },
-        "isicRev5Code": {
+        "isicCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IsicRev5Code",
+          "displayName": "IsicCode",
           "required": true,
           "typeClasses": []
         },
-        "targetAmountCredits": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TargetAmountCredits",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TargetAmount",
           "required": false,
           "typeClasses": []
         },
@@ -494,7 +593,7 @@
     },
     "launch-fund-campaign": {
       "apiName": "launch-fund-campaign",
-      "description": "Transitions a draft campaign to active status, making it publicly visible and accepting pledges.",
+      "description": "Transitions a draft campaign to active status, enabling pledge acceptance and recording the launch timestamp.",
       "displayName": "Launch Fund Campaign",
       "operations": [
         {
@@ -512,21 +611,30 @@
           "required": false,
           "typeClasses": []
         },
-        "campaignTitle": {
+        "campaignName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CampaignTitle",
+          "displayName": "CampaignName",
           "required": true,
           "typeClasses": []
         },
-        "cofogClassification": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CofogClassification",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cofogCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CofogCode",
           "required": true,
           "typeClasses": []
         },
@@ -539,12 +647,12 @@
           "required": true,
           "typeClasses": []
         },
-        "currentPledgedCredits": {
+        "currentPledged": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "CurrentPledgedCredits",
+          "displayName": "CurrentPledged",
           "required": false,
           "typeClasses": []
         },
@@ -628,21 +736,39 @@
             }
           }
         },
-        "isicRev5Code": {
+        "isicCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IsicRev5Code",
+          "displayName": "IsicCode",
           "required": true,
           "typeClasses": []
         },
-        "targetAmountCredits": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TargetAmountCredits",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TargetAmount",
           "required": false,
           "typeClasses": []
         },
@@ -670,7 +796,7 @@
     },
     "record-pledge": {
       "apiName": "record-pledge",
-      "description": "Creates a new pledge record linked to a campaign, validating against the credits ledger balance.",
+      "description": "Creates a new pledge record linking a contributor's credit commitment to an active fund campaign.",
       "displayName": "Record Pledge",
       "operations": [
         {
@@ -679,6 +805,24 @@
         }
       ],
       "parameters": {
+        "amountCredits": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AmountCredits",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -777,13 +921,13 @@
           "required": false,
           "typeClasses": []
         },
-        "pledgeAmountCredits": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PledgeAmountCredits",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "pledgeSource": {
@@ -795,12 +939,12 @@
           "required": true,
           "typeClasses": []
         },
-        "pledgeTimestamp": {
+        "pledgedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PledgeTimestamp",
+          "displayName": "PledgedAt",
           "required": false,
           "typeClasses": []
         },
@@ -811,6 +955,15 @@
           "description": "",
           "displayName": "PledgerId",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -837,7 +990,7 @@
     },
     "reject-disbursement": {
       "apiName": "reject-disbursement",
-      "description": "Rejects a pending disbursement request with a reason code, recording the decision in the audit trail.",
+      "description": "Rejects a pending disbursement request with reason, preventing credit outflow.",
       "displayName": "Reject Disbursement",
       "operations": [
         {
@@ -846,12 +999,21 @@
         }
       ],
       "parameters": {
-        "approvedTimestamp": {
+        "approvedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ApprovedTimestamp",
+          "displayName": "ApprovedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -944,12 +1106,39 @@
             }
           }
         },
-        "requestedAmountCredits": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RequestedAmountCredits",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "purposeDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PurposeDescription",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requestedAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RequestedAmount",
           "required": true,
           "typeClasses": []
         },
@@ -962,21 +1151,21 @@
           "required": true,
           "typeClasses": []
         },
-        "reviewStatus": {
+        "status": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewStatus",
-          "required": true,
+          "displayName": "Status",
+          "required": false,
           "typeClasses": []
         },
-        "submittedTimestamp": {
+        "submittedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "SubmittedTimestamp",
+          "displayName": "SubmittedAt",
           "required": false,
           "typeClasses": []
         },
@@ -1005,117 +1194,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-public-fund under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AuditTrailEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,12 +1305,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "campaign",
+          "apiName": "disbursementRequest",
           "cardinality": "ONE",
-          "displayName": "campaign",
+          "displayName": "disbursementRequest",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FundCampaign.campaign-has-audit-entries.AuditTrailEntry",
-          "objectTypeApiName": "FundCampaign",
+          "linkTypeRid": "ri.DisbursementRequest.disbursement-audit-entries.AuditTrailEntry",
+          "objectTypeApiName": "DisbursementRequest",
           "status": "ACTIVE"
         }
       ],
@@ -1137,7 +1318,7 @@
         "aliases": [],
         "apiName": "AuditTrailEntry",
         "datasources": [],
-        "description": "An immutable record of state transitions and actions within the fund lifecycle, supporting public dashboard transparency.",
+        "description": "An immutable record of state transitions and actions performed on fund campaign artifacts, supporting public dashboard transparency.",
         "displayName": "Audit Trail Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1147,12 +1328,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "actionType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActionType",
+            "rid": "ri.AuditTrailEntry.actionType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "actorId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ActorId",
             "rid": "ri.AuditTrailEntry.actorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AuditTrailEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1195,30 +1400,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eventTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EventTimestamp",
-            "rid": "ri.AuditTrailEntry.eventTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "eventType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EventType",
-            "rid": "ri.AuditTrailEntry.eventType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1243,12 +1424,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadHash": {
+          "occurredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "OccurredAt",
+            "rid": "ri.AuditTrailEntry.occurredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PayloadHash",
-            "rid": "ri.AuditTrailEntry.payloadHash",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AuditTrailEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AuditTrailEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetEntityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetEntityId",
+            "rid": "ri.AuditTrailEntry.targetEntityId",
             "status": {
               "type": "active"
             },
@@ -1289,7 +1506,7 @@
     "DisbursementRequest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1298,11 +1515,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "disbursementRequests",
-          "cardinality": "MANY",
-          "displayName": "disbursementRequests",
-          "linkTypeRid": "ri.DisbursementRequest.disbursement-request-belongs-to-campaign.FundCampaign",
+          "apiName": "fundCampaign",
+          "cardinality": "ONE",
+          "displayName": "fundCampaign",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FundCampaign.campaign-disbursements.DisbursementRequest",
           "objectTypeApiName": "FundCampaign",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "auditTrailEntries",
+          "cardinality": "MANY",
+          "displayName": "auditTrailEntries",
+          "linkTypeRid": "ri.DisbursementRequest.disbursement-audit-entries.AuditTrailEntry",
+          "objectTypeApiName": "AuditTrailEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1310,7 +1536,7 @@
         "aliases": [],
         "apiName": "DisbursementRequest",
         "datasources": [],
-        "description": "An application for fund distribution, subject to eligibility review and approval workflow.",
+        "description": "A request to disburse credits from a fund campaign to a recipient, subject to eligibility review and approval.",
         "displayName": "Disbursement Request",
         "icon": {
           "color": "#2D72D2",
@@ -1320,12 +1546,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "approvedTimestamp": {
+          "approvedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ApprovedTimestamp",
-            "rid": "ri.DisbursementRequest.approvedTimestamp",
+            "displayName": "ApprovedAt",
+            "rid": "ri.DisbursementRequest.approvedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DisbursementRequest.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1392,12 +1630,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requestedAmountCredits": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RequestedAmountCredits",
-            "rid": "ri.DisbursementRequest.requestedAmountCredits",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DisbursementRequest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "purposeDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PurposeDescription",
+            "rid": "ri.DisbursementRequest.purposeDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DisbursementRequest.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requestedAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RequestedAmount",
+            "rid": "ri.DisbursementRequest.requestedAmount",
             "status": {
               "type": "active"
             },
@@ -1416,24 +1690,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewStatus": {
+          "status": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewStatus",
-            "rid": "ri.DisbursementRequest.reviewStatus",
+            "displayName": "Status",
+            "rid": "ri.DisbursementRequest.status",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "submittedTimestamp": {
+          "submittedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SubmittedTimestamp",
-            "rid": "ri.DisbursementRequest.submittedTimestamp",
+            "displayName": "SubmittedAt",
+            "rid": "ri.DisbursementRequest.submittedAt",
             "status": {
               "type": "active"
             },
@@ -1474,7 +1748,7 @@
     "EligibilityRule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1483,11 +1757,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "campaign",
+          "apiName": "fundCampaign",
           "cardinality": "ONE",
-          "displayName": "campaign",
+          "displayName": "fundCampaign",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FundCampaign.campaign-has-eligibility-rules.EligibilityRule",
+          "linkTypeRid": "ri.FundCampaign.campaign-eligibility-rules.EligibilityRule",
           "objectTypeApiName": "FundCampaign",
           "status": "ACTIVE"
         }
@@ -1506,24 +1780,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.EligibilityRule.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EligibilityRule.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdTimestamp": {
+          "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CreatedTimestamp",
-            "rid": "ri.EligibilityRule.createdTimestamp",
+            "displayName": "CreatedAt",
+            "rid": "ri.EligibilityRule.createdAt",
             "status": {
               "type": "active"
             },
@@ -1590,6 +1864,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "minPledgeThreshold": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MinPledgeThreshold",
+            "rid": "ri.EligibilityRule.minPledgeThreshold",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EligibilityRule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EligibilityRule.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "ruleExpression": {
             "dataType": {
               "type": "string"
@@ -1648,7 +1958,7 @@
     "FundCampaign": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1657,44 +1967,53 @@
       },
       "linkTypes": [
         {
-          "apiName": "pledges",
+          "apiName": "pledgeRecords",
           "cardinality": "MANY",
-          "displayName": "pledges",
-          "linkTypeRid": "ri.FundCampaign.campaign-has-pledges.PledgeRecord",
+          "displayName": "pledgeRecords",
+          "linkTypeRid": "ri.FundCampaign.campaign-pledges.PledgeRecord",
           "objectTypeApiName": "PledgeRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "disbursementRequests",
+          "cardinality": "MANY",
+          "displayName": "disbursementRequests",
+          "linkTypeRid": "ri.FundCampaign.campaign-disbursements.DisbursementRequest",
+          "objectTypeApiName": "DisbursementRequest",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "fundDestinations",
+          "cardinality": "MANY",
+          "displayName": "fundDestinations",
+          "linkTypeRid": "ri.FundCampaign.campaign-destinations.FundDestination",
+          "objectTypeApiName": "FundDestination",
           "status": "ACTIVE"
         },
         {
           "apiName": "eligibilityRules",
           "cardinality": "MANY",
           "displayName": "eligibilityRules",
-          "linkTypeRid": "ri.FundCampaign.campaign-has-eligibility-rules.EligibilityRule",
+          "linkTypeRid": "ri.FundCampaign.campaign-eligibility-rules.EligibilityRule",
           "objectTypeApiName": "EligibilityRule",
           "status": "ACTIVE"
         },
         {
-          "apiName": "campaign",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "campaign",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DisbursementRequest.disbursement-request-belongs-to-campaign.FundCampaign",
-          "objectTypeApiName": "DisbursementRequest",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.public-fund-to-repository-anchor.FundCampaign",
+          "objectTypeApiName": "gov.RepositoryAnchor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "auditEntries",
-          "cardinality": "MANY",
-          "displayName": "auditEntries",
-          "linkTypeRid": "ri.FundCampaign.campaign-has-audit-entries.AuditTrailEntry",
-          "objectTypeApiName": "AuditTrailEntry",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "destinations",
-          "cardinality": "MANY",
-          "displayName": "destinations",
-          "linkTypeRid": "ri.FundCampaign.campaign-routes-to-destinations.FundDestination",
-          "objectTypeApiName": "FundDestination",
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.public-fund-to-canonical-parent.FundCampaign",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1702,7 +2021,7 @@
         "aliases": [],
         "apiName": "FundCampaign",
         "datasources": [],
-        "description": "A publicly launchable fund initiative classified under COFOG, ISIC, and APQC axes, serving as the root entity for pledges and disbursements.",
+        "description": "A public fund campaign that can be launched by anyone on pb.etzhayyim.com, classified by COFOG policy purpose and ISIC industry code.",
         "displayName": "Fund Campaign",
         "icon": {
           "color": "#2D72D2",
@@ -1724,24 +2043,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "campaignTitle": {
+          "campaignName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CampaignTitle",
-            "rid": "ri.FundCampaign.campaignTitle",
+            "displayName": "CampaignName",
+            "rid": "ri.FundCampaign.campaignName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cofogClassification": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CofogClassification",
-            "rid": "ri.FundCampaign.cofogClassification",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FundCampaign.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cofogCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CofogCode",
+            "rid": "ri.FundCampaign.cofogCode",
             "status": {
               "type": "active"
             },
@@ -1760,12 +2091,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currentPledgedCredits": {
+          "currentPledged": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "CurrentPledgedCredits",
-            "rid": "ri.FundCampaign.currentPledgedCredits",
+            "displayName": "CurrentPledged",
+            "rid": "ri.FundCampaign.currentPledged",
             "status": {
               "type": "active"
             },
@@ -1820,24 +2151,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isicRev5Code": {
+          "isicCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IsicRev5Code",
-            "rid": "ri.FundCampaign.isicRev5Code",
+            "displayName": "IsicCode",
+            "rid": "ri.FundCampaign.isicCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetAmountCredits": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TargetAmountCredits",
-            "rid": "ri.FundCampaign.targetAmountCredits",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FundCampaign.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FundCampaign.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TargetAmount",
+            "rid": "ri.FundCampaign.targetAmount",
             "status": {
               "type": "active"
             },
@@ -1878,7 +2233,7 @@
     "FundDestination": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1887,11 +2242,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "campaign",
+          "apiName": "fundCampaign",
           "cardinality": "ONE",
-          "displayName": "campaign",
+          "displayName": "fundCampaign",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FundCampaign.campaign-routes-to-destinations.FundDestination",
+          "linkTypeRid": "ri.FundCampaign.campaign-destinations.FundDestination",
           "objectTypeApiName": "FundCampaign",
           "status": "ACTIVE"
         }
@@ -1900,7 +2255,7 @@
         "aliases": [],
         "apiName": "FundDestination",
         "datasources": [],
-        "description": "A selectable destination for auto-routed 10% credit allocations from the credits ledger.",
+        "description": "A selectable destination within a fund campaign where auto-routed credits from the common fund can be allocated.",
         "displayName": "Fund Destination",
         "icon": {
           "color": "#2D72D2",
@@ -1910,12 +2265,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.FundDestination.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "allocationPercentage": {
             "dataType": {
               "type": "double"
             },
             "displayName": "AllocationPercentage",
             "rid": "ri.FundDestination.allocationPercentage",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FundDestination.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2006,6 +2385,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FundDestination.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FundDestination.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -2040,7 +2443,7 @@
     "PledgeRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2049,11 +2452,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "campaign",
+          "apiName": "fundCampaign",
           "cardinality": "ONE",
-          "displayName": "campaign",
+          "displayName": "fundCampaign",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FundCampaign.campaign-has-pledges.PledgeRecord",
+          "linkTypeRid": "ri.FundCampaign.campaign-pledges.PledgeRecord",
           "objectTypeApiName": "FundCampaign",
           "status": "ACTIVE"
         }
@@ -2062,7 +2465,7 @@
         "aliases": [],
         "apiName": "PledgeRecord",
         "datasources": [],
-        "description": "An individual credit pledge by a contributor, including direct pledges and auto-routed 10% allocation from credits spend.",
+        "description": "An individual pledge of credits by a contributor toward a fund campaign, including direct pledges and auto-routed 10% allocations.",
         "displayName": "Pledge Record",
         "icon": {
           "color": "#2D72D2",
@@ -2072,6 +2475,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "amountCredits": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AmountCredits",
+            "rid": "ri.PledgeRecord.amountCredits",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PledgeRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2144,12 +2571,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pledgeAmountCredits": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PledgeAmountCredits",
-            "rid": "ri.PledgeRecord.pledgeAmountCredits",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PledgeRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2168,12 +2595,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pledgeTimestamp": {
+          "pledgedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PledgeTimestamp",
-            "rid": "ri.PledgeRecord.pledgeTimestamp",
+            "displayName": "PledgedAt",
+            "rid": "ri.PledgeRecord.pledgedAt",
             "status": {
               "type": "active"
             },
@@ -2186,6 +2613,18 @@
             },
             "displayName": "PledgerId",
             "rid": "ri.PledgeRecord.pledgerId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PledgeRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2222,54 +2661,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "publicFundGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "publicFundGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.public-fund-to-repository-anchor.FundCampaign",
+          "objectTypeApiName": "FundCampaign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "publicFundDomainItems",
+          "cardinality": "MANY",
+          "displayName": "publicFundDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.public-fund-to-canonical-parent.FundCampaign",
+          "objectTypeApiName": "FundCampaign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiPublicFund",
-    "description": "Ontology for managing public fund campaigns, pledges, eligibility, disbursements, and audit trails within the COFOG-classified crowdfunding platform at pb.etzhayyim.com.",
+    "description": "Governs the lifecycle of public fund campaigns from launch through pledge, eligibility, disbursement, and audit, aligned with COFOG/ISIC/APQC classification axes.",
     "displayName": "Public Fund Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-public-fund-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -17,14 +17,20 @@ export namespace launchFundCampaign {
       nullable: true;
       type: 'string';
     };
-    campaignTitle: {
-      displayName: 'CampaignTitle';
+    campaignName: {
+      displayName: 'CampaignName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    cofogClassification: {
-      displayName: 'CofogClassification';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    cofogCode: {
+      displayName: 'CofogCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,11 +41,11 @@ export namespace launchFundCampaign {
       nullable: false;
       type: 'timestamp';
     };
-    currentPledgedCredits: {
-      displayName: 'CurrentPledgedCredits';
+    currentPledged: {
+      displayName: 'CurrentPledged';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -65,17 +71,29 @@ export namespace launchFundCampaign {
       nullable: false;
       type: 'string';
     };
-    isicRev5Code: {
-      displayName: 'IsicRev5Code';
+    isicCode: {
+      displayName: 'IsicCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    targetAmountCredits: {
-      displayName: 'TargetAmountCredits';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetAmount: {
+      displayName: 'TargetAmount';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,18 +110,20 @@ export namespace launchFundCampaign {
   };
 
   /**
-   * Transitions a draft campaign to active status, making it publicly visible and accepting pledges.
+   * Transitions a draft campaign to active status, enabling pledge acceptance and recording the launch timestamp.
    */
   export interface Params {
     readonly apqcProcessCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly campaignTitle: ActionParam.PrimitiveType<'string'>;
+    readonly campaignName: ActionParam.PrimitiveType<'string'>;
 
-    readonly cofogClassification: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly cofogCode: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly currentPledgedCredits?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly currentPledged?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -113,9 +133,13 @@ export namespace launchFundCampaign {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isicRev5Code: ActionParam.PrimitiveType<'string'>;
+    readonly isicCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly targetAmountCredits?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetAmount?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace launchFundCampaign {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transitions a draft campaign to active status, making it publicly visible and accepting pledges.
+     * Transitions a draft campaign to active status, enabling pledge acceptance and recording the launch timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: launchFundCampaign.Params,
@@ -140,30 +164,33 @@ export namespace launchFundCampaign {
 }
 
 /**
- * Transitions a draft campaign to active status, making it publicly visible and accepting pledges.
+ * Transitions a draft campaign to active status, enabling pledge acceptance and recording the launch timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} [apqcProcessCode]
- * @param {ActionParam.PrimitiveType<"string">} campaignTitle
- * @param {ActionParam.PrimitiveType<"string">} cofogClassification
+ * @param {ActionParam.PrimitiveType<"string">} campaignName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} cofogCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} [currentPledgedCredits]
+ * @param {ActionParam.PrimitiveType<"double">} [currentPledged]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} isicRev5Code
- * @param {ActionParam.PrimitiveType<"integer">} [targetAmountCredits]
+ * @param {ActionParam.PrimitiveType<"string">} isicCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [targetAmount]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface launchFundCampaign extends ActionDefinition<launchFundCampaign.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'launchFundCampaign';
-    description: 'Transitions a draft campaign to active status, making it publicly visible and accepting pledges.';
+    description: 'Transitions a draft campaign to active status, enabling pledge acceptance and recording the launch timestamp.';
     displayName: 'Launch Fund Campaign';
     modifiedEntities: {
       FundCampaign: {

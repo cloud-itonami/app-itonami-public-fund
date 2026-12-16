@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.publicfund" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiPublicFund" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Public Fund Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for managing public fund campaigns, pledges, eligibility, disbursements, and audit trails within the COFOG-classified crowdfunding platform at pb.etzhayyim.com." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Governs the lifecycle of public fund campaigns from launch through pledge, eligibility, disbursement, and audit, aligned with COFOG/ISIC/APQC classification axes." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "publicFundToRepositoryAnchor",
+    "fromObject": "FundCampaign",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "publicFundToCanonicalParent",
+    "fromObject": "FundCampaign",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
 export const SDK_PACKAGE_NAME = "@itonami/public-fund-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -21,8 +43,8 @@ export const OBJECT_TYPE_PRIMARY_KEYS = {
   "PledgeRecord": "entityId",
   "EligibilityRule": "entityId",
   "DisbursementRequest": "entityId",
-  "AuditTrailEntry": "entityId",
-  "FundDestination": "entityId"
+  "FundDestination": "entityId",
+  "AuditTrailEntry": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "launch-fund-campaign": {
@@ -41,12 +63,12 @@ export const ACTION_BINDINGS = {
     "objectType": "DisbursementRequest",
     "primaryKey": "entityId"
   },
-  "close-fund-campaign": {
-    "objectType": "FundCampaign",
-    "primaryKey": "entityId"
-  },
   "activate-fund-destination": {
     "objectType": "FundDestination",
+    "primaryKey": "entityId"
+  },
+  "close-fund-campaign": {
+    "objectType": "FundCampaign",
     "primaryKey": "entityId"
   }
 } as const;

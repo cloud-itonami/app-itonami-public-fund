@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FundCampaign } from './FundCampaign.js';
+import type { AuditTrailEntry } from './AuditTrailEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +18,41 @@ import type {
 
 export namespace DisbursementRequest {
   export type PropertyKeys =
-    | 'approvedTimestamp'
+    | 'approvedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'requestedAmountCredits'
+    | 'ontologyVerificationState'
+    | 'purposeDescription'
+    | 'repositoryAnchorId'
+    | 'requestedAmount'
     | 'requesterId'
-    | 'reviewStatus'
-    | 'submittedTimestamp'
+    | 'status'
+    | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly disbursementRequests: FundCampaign.ObjectSet;
+    readonly auditTrailEntries: AuditTrailEntry.ObjectSet;
+    readonly fundCampaign: $SingleLinkAccessor<FundCampaign>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovedTimestamp'
+     *   display name: 'ApprovedAt'
      */
-    readonly approvedTimestamp: $PropType['timestamp'] | undefined;
+    readonly approvedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +86,27 @@ export namespace DisbursementRequest {
     /**
      *   property status: active
      *
-     *   display name: 'RequestedAmountCredits'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requestedAmountCredits: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PurposeDescription'
+     */
+    readonly purposeDescription: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequestedAmount'
+     */
+    readonly requestedAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +116,15 @@ export namespace DisbursementRequest {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewStatus'
+     *   display name: 'Status'
      */
-    readonly reviewStatus: $PropType['string'] | undefined;
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedTimestamp'
+     *   display name: 'SubmittedAt'
      */
-    readonly submittedTimestamp: $PropType['timestamp'] | undefined;
+    readonly submittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +167,7 @@ export interface DisbursementRequest extends $ObjectTypeDefinition {
     strictProps: DisbursementRequest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DisbursementRequest';
-    description: 'An application for fund distribution, subject to eligibility review and approval workflow.';
+    description: 'A request to disburse credits from a fund campaign to a recipient, subject to eligibility review and approval.';
     displayName: 'Disbursement Request';
     icon: {
       type: 'blueprint';
@@ -146,13 +176,14 @@ export interface DisbursementRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      disbursementRequests: $ObjectMetadata.Link<FundCampaign, true>;
+      auditTrailEntries: $ObjectMetadata.Link<AuditTrailEntry, true>;
+      fundCampaign: $ObjectMetadata.Link<FundCampaign, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +192,15 @@ export interface DisbursementRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovedTimestamp'
+       *   display name: 'ApprovedAt'
        */
-      approvedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      approvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +234,27 @@ export interface DisbursementRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequestedAmountCredits'
+       *   display name: 'OntologyVerificationState'
        */
-      requestedAmountCredits: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PurposeDescription'
+       */
+      purposeDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequestedAmount'
+       */
+      requestedAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +264,15 @@ export interface DisbursementRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewStatus'
+       *   display name: 'Status'
        */
-      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedTimestamp'
+       *   display name: 'SubmittedAt'
        */
-      submittedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

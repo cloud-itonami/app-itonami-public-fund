@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-public-fund-v1",
   "ontologyApiName": "cloudItonamiAppItonamiPublicFund",
-  "ontologySha256": "974041b18fe3fbf79870017d7eb6efd6c0e3336c90fda205ab6a1781b832799b",
-  "ontologyMetadataSha256": "4581835ba81b9d80a20b819c7f42ac70d31a4ce060845576f17f7c1fc4db2a9d",
-  "sdkTreeSha256": "a2841cb914762103ced47fe3006d7b8b44e19e84eb0fcbe4a3cce02ddf33bfa4",
-  "fileCount": 20,
+  "ontologySha256": "25cc929c46a32d47addf399857242c13164e8d90304511a4811fbe5049d1717c",
+  "ontologyMetadataSha256": "d124a0fd9140d4669536b8ac1db57c58e6f3b573685a073d53bb99064fc7fb4d",
+  "sdkTreeSha256": "6e1f31f745366947bc0008e5cf6ca38946ff33d077847432b9cbd9591f6d5716",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "0ba58d07a7026be8b2e3b99db82695f5e3a55e2521f69ba532b923aabedca175"
+      "sha256": "25c0775225b10a61b42299b480578e8b198dff3c493f447c6aecb0d7cb5cacba"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/activateFundDestination.ts",
-      "sha256": "a139b9a01a92f8b9e409b00c13821e879d26efcec314649fb89e320fff3f4ed7"
+      "sha256": "286a5593dd6132292b680a5d32eb1e9d8a34a4f99325ffb2cf3cea30c9f69aab"
     },
     {
       "path": "sdk/ontology/actions/approveDisbursement.ts",
-      "sha256": "59bdc7f1a78efc20dab2d5b3fa339eeb75f79f19d59c942dbf62788fd00261e8"
+      "sha256": "470b3811584031be367efe867419df6a5c7b558279e753c82ea6ae73cb718c18"
     },
     {
       "path": "sdk/ontology/actions/closeFundCampaign.ts",
-      "sha256": "fba54278bf7fceaf255a89c20a6ab2d20d4789706c166ae3ffa6a46f9cbe1337"
+      "sha256": "0a590fc258a5ded72f2bd70cee3830b68b6d5e398b2d820ff70bd543d481a22e"
     },
     {
       "path": "sdk/ontology/actions/launchFundCampaign.ts",
-      "sha256": "9b98adf3b40bdb7695e33111a72f8161b8bd465cf24003c2cb310b43dee05f98"
+      "sha256": "af3541941a87c69c36a295789dbc19dd3246eb4750890242fc66e55e7f33680b"
     },
     {
       "path": "sdk/ontology/actions/recordPledge.ts",
-      "sha256": "a807d0fe9080ac38104cf1c0229c8ec8c0250a832687312ab24a1c9f89ad47bd"
+      "sha256": "143ac9c56ab7109f3e65fe3c9275921d0db7fe55cbcdeef3a439ab723975c0cc"
     },
     {
       "path": "sdk/ontology/actions/rejectDisbursement.ts",
-      "sha256": "ad60ea9d556ab47ef473783b60a004443d2bcfe760fa1dbfc89cb7e47376decd"
+      "sha256": "4af86ea78a77f635280d46780d4d27b309b0fe6123339b16936d93903746ff81"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "958ad0b72b9e9a6108fe475ae7e5c264022acc03e4df877bb3a8ed70fdcc16ca"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "e586231df045de9cabefd2565fc81ab9bf8ba1791248a56926749e4be4e98d73"
+      "sha256": "d3242c0b0f3f8b4f0cb18ff4a44baf37bb27788285e45b46be2a04f32e0c7490"
     },
     {
       "path": "sdk/ontology/objects/AuditTrailEntry.ts",
-      "sha256": "eab49fa653e2c4107df243ce7eef384d727994453dd422223849490bb830c6db"
+      "sha256": "65c6d8e1a5c5752641c204962443588782b67df53e93c2bde89ce1b00dbad619"
     },
     {
       "path": "sdk/ontology/objects/DisbursementRequest.ts",
-      "sha256": "57ad270364e08a00afa3a05fbdc771da4370be517c146ab64eebd80f95ea1953"
+      "sha256": "002ec037ee9438e8a93909157459ce4d5a904c17c2c9844452c16d8d8f7289cb"
     },
     {
       "path": "sdk/ontology/objects/EligibilityRule.ts",
-      "sha256": "5bf60398914416a22436dfcd64c686f9098a9a495d733ba0e8a2de30edbc1e35"
+      "sha256": "3e04226ffd9db8a83a9cc7f4681499513ec6695094ab7f73696a1e002b070ac2"
     },
     {
       "path": "sdk/ontology/objects/FundCampaign.ts",
-      "sha256": "a468cde7117156d866448db080f63e2c7715ef23a62159c50642a43c1f03d942"
+      "sha256": "ed710145d8f5a4750b4194e545525bffaaac9d5fefcf28631098c89a943ec949"
     },
     {
       "path": "sdk/ontology/objects/FundDestination.ts",
-      "sha256": "4d284751a297a3dd79289271c99f22e7e507e7f0d10a4284bf4e443faea22654"
+      "sha256": "fe1d65454c3dcba67d7f3183e159ce946d4166a81762fc24673c3af72dff0348"
     },
     {
       "path": "sdk/ontology/objects/PledgeRecord.ts",
-      "sha256": "77631bcf04735b4701e07c41bd369a77e1fb89ba01a88684aee2c172c17571de"
+      "sha256": "fc1da49f75a8100ee2f7ce03d377270bb29b84b1c35fd144dad304bc0e7feec9"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "8db2916244610f713b5acc52f5e55df7e25b422a86ec6d7b95729f748b65ed27"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "73fd12fdb370c9215da5751b1116701d5fb46f78445e1d4ea63daceb41abf787"
     },
     {
       "path": "sdk/ontology/queries.ts",

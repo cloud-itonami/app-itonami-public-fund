@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace rejectDisbursement {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvedTimestamp: {
-      displayName: 'ApprovedTimestamp';
+    approvedAt: {
+      displayName: 'ApprovedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,11 +53,29 @@ export namespace rejectDisbursement {
       nullable: false;
       type: 'string';
     };
-    requestedAmountCredits: {
-      displayName: 'RequestedAmountCredits';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    purposeDescription: {
+      displayName: 'PurposeDescription';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requestedAmount: {
+      displayName: 'RequestedAmount';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     requesterId: {
       displayName: 'RequesterId';
@@ -59,14 +83,14 @@ export namespace rejectDisbursement {
       nullable: false;
       type: 'string';
     };
-    reviewStatus: {
-      displayName: 'ReviewStatus';
+    status: {
+      displayName: 'Status';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    submittedTimestamp: {
-      displayName: 'SubmittedTimestamp';
+    submittedAt: {
+      displayName: 'SubmittedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -86,10 +110,12 @@ export namespace rejectDisbursement {
   };
 
   /**
-   * Rejects a pending disbursement request with a reason code, recording the decision in the audit trail.
+   * Rejects a pending disbursement request with reason, preventing credit outflow.
    */
   export interface Params {
-    readonly approvedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly approvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +127,19 @@ export namespace rejectDisbursement {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly requestedAmountCredits: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly purposeDescription: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly requestedAmount: ActionParam.PrimitiveType<'double'>;
 
     readonly requesterId: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
+    readonly status?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly submittedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace rejectDisbursement {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Rejects a pending disbursement request with a reason code, recording the decision in the audit trail.
+     * Rejects a pending disbursement request with reason, preventing credit outflow.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: rejectDisbursement.Params,
@@ -132,29 +164,33 @@ export namespace rejectDisbursement {
 }
 
 /**
- * Rejects a pending disbursement request with a reason code, recording the decision in the audit trail.
+ * Rejects a pending disbursement request with reason, preventing credit outflow.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [approvedTimestamp]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [approvedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} requestedAmountCredits
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} purposeDescription
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} requestedAmount
  * @param {ActionParam.PrimitiveType<"string">} requesterId
- * @param {ActionParam.PrimitiveType<"string">} reviewStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [submittedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [status]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface rejectDisbursement extends ActionDefinition<rejectDisbursement.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'rejectDisbursement';
-    description: 'Rejects a pending disbursement request with a reason code, recording the decision in the audit trail.';
+    description: 'Rejects a pending disbursement request with reason, preventing credit outflow.';
     displayName: 'Reject Disbursement';
     modifiedEntities: {
       DisbursementRequest: {

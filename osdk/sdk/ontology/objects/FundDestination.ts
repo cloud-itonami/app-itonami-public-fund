@@ -17,7 +17,9 @@ import type {
 
 export namespace FundDestination {
   export type PropertyKeys =
+    | 'activatedAt'
     | 'allocationPercentage'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'destinationName'
     | 'egressPermitted'
@@ -25,20 +27,34 @@ export namespace FundDestination {
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly campaign: $SingleLinkAccessor<FundCampaign>;
+    readonly fundCampaign: $SingleLinkAccessor<FundCampaign>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'AllocationPercentage'
      */
     readonly allocationPercentage: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,6 +100,18 @@ export namespace FundDestination {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -123,7 +151,7 @@ export interface FundDestination extends $ObjectTypeDefinition {
     strictProps: FundDestination.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FundDestination';
-    description: 'A selectable destination for auto-routed 10% credit allocations from the credits ledger.';
+    description: 'A selectable destination within a fund campaign where auto-routed credits from the common fund can be allocated.';
     displayName: 'Fund Destination';
     icon: {
       type: 'blueprint';
@@ -132,13 +160,13 @@ export interface FundDestination extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      campaign: $ObjectMetadata.Link<FundCampaign, false>;
+      fundCampaign: $ObjectMetadata.Link<FundCampaign, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -147,9 +175,21 @@ export interface FundDestination extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'AllocationPercentage'
        */
       allocationPercentage: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,6 +232,18 @@ export interface FundDestination extends $ObjectTypeDefinition {
        *   display name: 'IsActive'
        */
       isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

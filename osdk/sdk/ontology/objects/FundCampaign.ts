@@ -2,10 +2,11 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PledgeRecord } from './PledgeRecord.js';
-import type { EligibilityRule } from './EligibilityRule.js';
 import type { DisbursementRequest } from './DisbursementRequest.js';
-import type { AuditTrailEntry } from './AuditTrailEntry.js';
 import type { FundDestination } from './FundDestination.js';
+import type { EligibilityRule } from './EligibilityRule.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -22,25 +23,29 @@ import type {
 export namespace FundCampaign {
   export type PropertyKeys =
     | 'apqcProcessCode'
-    | 'campaignTitle'
-    | 'cofogClassification'
+    | 'campaignName'
+    | 'canonicalTargetId'
+    | 'cofogCode'
     | 'createdAt'
-    | 'currentPledgedCredits'
+    | 'currentPledged'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isicRev5Code'
-    | 'targetAmountCredits'
+    | 'isicCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetAmount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditEntries: AuditTrailEntry.ObjectSet;
-    readonly campaign: $SingleLinkAccessor<DisbursementRequest>;
-    readonly destinations: FundDestination.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly disbursementRequests: DisbursementRequest.ObjectSet;
     readonly eligibilityRules: EligibilityRule.ObjectSet;
-    readonly pledges: PledgeRecord.ObjectSet;
+    readonly fundDestinations: FundDestination.ObjectSet;
+    readonly pledgeRecords: PledgeRecord.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -53,15 +58,21 @@ export namespace FundCampaign {
     /**
      *   property status: active
      *
-     *   display name: 'CampaignTitle'
+     *   display name: 'CampaignName'
      */
-    readonly campaignTitle: $PropType['string'] | undefined;
+    readonly campaignName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CofogClassification'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cofogClassification: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CofogCode'
+     */
+    readonly cofogCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,9 +82,9 @@ export namespace FundCampaign {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentPledgedCredits'
+     *   display name: 'CurrentPledged'
      */
-    readonly currentPledgedCredits: $PropType['integer'] | undefined;
+    readonly currentPledged: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -101,15 +112,27 @@ export namespace FundCampaign {
     /**
      *   property status: active
      *
-     *   display name: 'IsicRev5Code'
+     *   display name: 'IsicCode'
      */
-    readonly isicRev5Code: $PropType['string'] | undefined;
+    readonly isicCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetAmountCredits'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly targetAmountCredits: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetAmount'
+     */
+    readonly targetAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -152,7 +175,7 @@ export interface FundCampaign extends $ObjectTypeDefinition {
     strictProps: FundCampaign.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FundCampaign';
-    description: 'A publicly launchable fund initiative classified under COFOG, ISIC, and APQC axes, serving as the root entity for pledges and disbursements.';
+    description: 'A public fund campaign that can be launched by anyone on pb.etzhayyim.com, classified by COFOG policy purpose and ISIC industry code.';
     displayName: 'Fund Campaign';
     icon: {
       type: 'blueprint';
@@ -161,17 +184,18 @@ export interface FundCampaign extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<AuditTrailEntry, true>;
-      campaign: $ObjectMetadata.Link<DisbursementRequest, false>;
-      destinations: $ObjectMetadata.Link<FundDestination, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      disbursementRequests: $ObjectMetadata.Link<DisbursementRequest, true>;
       eligibilityRules: $ObjectMetadata.Link<EligibilityRule, true>;
-      pledges: $ObjectMetadata.Link<PledgeRecord, true>;
+      fundDestinations: $ObjectMetadata.Link<FundDestination, true>;
+      pledgeRecords: $ObjectMetadata.Link<PledgeRecord, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -186,15 +210,21 @@ export interface FundCampaign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CampaignTitle'
+       *   display name: 'CampaignName'
        */
-      campaignTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      campaignName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CofogClassification'
+       *   display name: 'CanonicalTargetId'
        */
-      cofogClassification: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CofogCode'
+       */
+      cofogCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +234,9 @@ export interface FundCampaign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentPledgedCredits'
+       *   display name: 'CurrentPledged'
        */
-      currentPledgedCredits: $PropertyDef<'integer', 'nullable', 'single'>;
+      currentPledged: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,15 +264,27 @@ export interface FundCampaign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicRev5Code'
+       *   display name: 'IsicCode'
        */
-      isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
+      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetAmountCredits'
+       *   display name: 'OntologyVerificationState'
        */
-      targetAmountCredits: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetAmount'
+       */
+      targetAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

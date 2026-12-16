@@ -1,0 +1,60 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-public-fund
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.publicfund.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-public-fund")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 8)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 2469)
+    (:md/sha256 "537e05ad884266030f93db1cd193600264e403f90a1f2d100d4a02f04959f3de"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 3577)
+    (:md/sha256 "3262808484da69b606c436c6dfb80a3c0da8a6c9a6fd112302fad79ef2ff41bb"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "award-claim/README.md")
+    (:md/role :readme)
+    (:md/bytes 2340)
+    (:md/sha256 "efa6c91a2516674d9caf5736d2cf1dc92fce3c723f3f0e8a754e71a0da7fe59a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "capital-observation/README.md")
+    (:md/role :readme)
+    (:md/bytes 50210)
+    (:md/sha256 "91d7d2db570254b0a0aea1809449a06e82873f54a4cdcc94c001f7a46aa91b82"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/260303-public-fund-app-design.md")
+    (:md/role :doc)
+    (:md/bytes 4041)
+    (:md/sha256 "1006165d859496e77a878487eba9de507e48a6ad96209c4512c767ce9869c73a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/260315-cross-project-matrix-conversation-design.md")
+    (:md/role :doc)
+    (:md/bytes 17091)
+    (:md/sha256 "6db810379ed07d2ce421a014f223529f571f379f444d865cf36be74ce52c15ee"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/260315-education-family-fund-agents-design.md")
+    (:md/role :doc)
+    (:md/bytes 7942)
+    (:md/sha256 "d1a9e381f60f2fddecfc1bc396e26539da896f3aaec990a6025d2b861cbca3a0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 9374)
+    (:md/sha256 "ed59d9518343440097305b9b048cffd6e6af79593babe82ac5e39f0bb9cc9c80"))
+
+)
