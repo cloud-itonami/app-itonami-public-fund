@@ -17,6 +17,8 @@ export {
   EligibilityRule,
   FundCampaign,
   FundDestination,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PledgeRecord,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

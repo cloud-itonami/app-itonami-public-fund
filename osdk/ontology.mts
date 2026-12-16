@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-public-fund under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,25 @@ export const objFundCampaign = defineObject({
   apiName: "FundCampaign",
   displayName: "Fund Campaign",
   pluralDisplayName: "Fund Campaigns",
-  description: "A publicly launchable fund initiative classified under COFOG, ISIC, and APQC axes, serving as the root entity for pledges and disbursements.",
+  description: "A public fund campaign that can be launched by anyone on pb.etzhayyim.com, classified by COFOG policy purpose and ISIC industry code.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    campaignTitle: str(),
-    cofogClassification: str(),
-    isicRev5Code: str(),
+    campaignName: str(),
+    cofogCode: str(),
+    isicCode: str(),
     apqcProcessCode: str(),
-    targetAmountCredits: int(),
-    currentPledgedCredits: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    targetAmount: dbl(),
+    currentPledged: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,21 +156,24 @@ export const objPledgeRecord = defineObject({
   apiName: "PledgeRecord",
   displayName: "Pledge Record",
   pluralDisplayName: "Pledge Records",
-  description: "An individual credit pledge by a contributor, including direct pledges and auto-routed 10% allocation from credits spend.",
+  description: "An individual pledge of credits by a contributor toward a fund campaign, including direct pledges and auto-routed 10% allocations.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     pledgerId: str(),
-    pledgeAmountCredits: int(),
+    amountCredits: dbl(),
     pledgeSource: str(),
-    pledgeTimestamp: ts(),
+    pledgedAt: ts(),
     isConfirmed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -141,12 +191,15 @@ export const objEligibilityRule = defineObject({
     entityId: str(),
     ruleName: str(),
     ruleExpression: str(),
+    minPledgeThreshold: dbl(),
     isActive: bool(),
-    createdTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,44 +209,25 @@ export const objDisbursementRequest = defineObject({
   apiName: "DisbursementRequest",
   displayName: "Disbursement Request",
   pluralDisplayName: "Disbursement Requests",
-  description: "An application for fund distribution, subject to eligibility review and approval workflow.",
+  description: "A request to disburse credits from a fund campaign to a recipient, subject to eligibility review and approval.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     requesterId: str(),
-    requestedAmountCredits: int(),
-    reviewStatus: str(),
-    submittedTimestamp: ts(),
-    approvedTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objAuditTrailEntry = defineObject({
-  apiName: "AuditTrailEntry",
-  displayName: "Audit Trail Entry",
-  pluralDisplayName: "Audit Trail Entrys",
-  description: "An immutable record of state transitions and actions within the fund lifecycle, supporting public dashboard transparency.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    actorId: str(),
-    eventType: str(),
-    eventTimestamp: ts(),
-    payloadHash: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    requestedAmount: dbl(),
+    purposeDescription: str(),
+    status: str(),
+    submittedAt: ts(),
+    approvedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,7 +237,7 @@ export const objFundDestination = defineObject({
   apiName: "FundDestination",
   displayName: "Fund Destination",
   pluralDisplayName: "Fund Destinations",
-  description: "A selectable destination for auto-routed 10% credit allocations from the credits ledger.",
+  description: "A selectable destination within a fund campaign where auto-routed credits from the common fund can be allocated.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -212,40 +246,116 @@ export const objFundDestination = defineObject({
     destinationName: str(),
     allocationPercentage: dbl(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    activatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCampaignHasPledges = defineLink({
-  apiName: "campaignHasPledges",
+export const objAuditTrailEntry = defineObject({
+  apiName: "AuditTrailEntry",
+  displayName: "Audit Trail Entry",
+  pluralDisplayName: "Audit Trail Entrys",
+  description: "An immutable record of state transitions and actions performed on fund campaign artifacts, supporting public dashboard transparency.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    actorId: str(),
+    actionType: str(),
+    targetEntityId: str(),
+    occurredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkCampaignPledges = defineLink({
+  apiName: "campaignPledges",
   one: {
     object: objFundCampaign,
     metadata: {
-      apiName: "pledges",
-      displayName: "pledges",
-      pluralDisplayName: "pledges",
+      apiName: "pledgeRecords",
+      displayName: "pledgeRecords",
+      pluralDisplayName: "pledgeRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objPledgeRecord,
     metadata: {
-      apiName: "campaign",
-      displayName: "campaign",
-      pluralDisplayName: "campaign",
+      apiName: "fundCampaign",
+      displayName: "fundCampaign",
+      pluralDisplayName: "fundCampaign",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCampaignHasEligibilityRules = defineLink({
-  apiName: "campaignHasEligibilityRules",
+export const linkCampaignDisbursements = defineLink({
+  apiName: "campaignDisbursements",
+  one: {
+    object: objFundCampaign,
+    metadata: {
+      apiName: "disbursementRequests",
+      displayName: "disbursementRequests",
+      pluralDisplayName: "disbursementRequests",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDisbursementRequest,
+    metadata: {
+      apiName: "fundCampaign",
+      displayName: "fundCampaign",
+      pluralDisplayName: "fundCampaign",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCampaignDestinations = defineLink({
+  apiName: "campaignDestinations",
+  one: {
+    object: objFundCampaign,
+    metadata: {
+      apiName: "fundDestinations",
+      displayName: "fundDestinations",
+      pluralDisplayName: "fundDestinations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFundDestination,
+    metadata: {
+      apiName: "fundCampaign",
+      displayName: "fundCampaign",
+      pluralDisplayName: "fundCampaign",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCampaignEligibilityRules = defineLink({
+  apiName: "campaignEligibilityRules",
   one: {
     object: objFundCampaign,
     metadata: {
@@ -258,95 +368,95 @@ export const linkCampaignHasEligibilityRules = defineLink({
   toMany: {
     object: objEligibilityRule,
     metadata: {
-      apiName: "campaign",
-      displayName: "campaign",
-      pluralDisplayName: "campaign",
+      apiName: "fundCampaign",
+      displayName: "fundCampaign",
+      pluralDisplayName: "fundCampaign",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDisbursementRequestBelongsToCampaign = defineLink({
-  apiName: "disbursementRequestBelongsToCampaign",
+export const linkDisbursementAuditEntries = defineLink({
+  apiName: "disbursementAuditEntries",
   one: {
     object: objDisbursementRequest,
     metadata: {
-      apiName: "disbursementRequests",
-      displayName: "disbursementRequests",
-      pluralDisplayName: "disbursementRequests",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objFundCampaign,
-    metadata: {
-      apiName: "campaign",
-      displayName: "campaign",
-      pluralDisplayName: "campaign",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCampaignHasAuditEntries = defineLink({
-  apiName: "campaignHasAuditEntries",
-  one: {
-    object: objFundCampaign,
-    metadata: {
-      apiName: "auditEntries",
-      displayName: "auditEntries",
-      pluralDisplayName: "auditEntries",
+      apiName: "auditTrailEntries",
+      displayName: "auditTrailEntries",
+      pluralDisplayName: "auditTrailEntries",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objAuditTrailEntry,
     metadata: {
-      apiName: "campaign",
-      displayName: "campaign",
-      pluralDisplayName: "campaign",
+      apiName: "disbursementRequest",
+      displayName: "disbursementRequest",
+      pluralDisplayName: "disbursementRequest",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCampaignRoutesToDestinations = defineLink({
-  apiName: "campaignRoutesToDestinations",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "publicFundToRepositoryAnchor",
   one: {
-    object: objFundCampaign,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "destinations",
-      displayName: "destinations",
-      pluralDisplayName: "destinations",
+      apiName: "publicFundGovernedRecords",
+      displayName: "publicFundGovernedRecords",
+      pluralDisplayName: "publicFundGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objFundDestination,
+    object: objFundCampaign,
     metadata: {
-      apiName: "campaign",
-      displayName: "campaign",
-      pluralDisplayName: "campaign",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "publicFundToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "publicFundDomainItems",
+      displayName: "publicFundDomainItems",
+      pluralDisplayName: "publicFundDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFundCampaign,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionLaunchFundCampaign = defineCreateObjectAction({
   objectType: objFundCampaign,
   apiName: "launch-fund-campaign",
   displayName: "Launch Fund Campaign",
-  description: "Transitions a draft campaign to active status, making it publicly visible and accepting pledges.",
+  description: "Transitions a draft campaign to active status, enabling pledge acceptance and recording the launch timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    campaignTitle: reqStr(),
-    cofogClassification: reqStr(),
-    isicRev5Code: reqStr(),
+    campaignName: reqStr(),
+    cofogCode: reqStr(),
+    isicCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -359,12 +469,12 @@ export const actionRecordPledge = defineCreateObjectAction({
   objectType: objPledgeRecord,
   apiName: "record-pledge",
   displayName: "Record Pledge",
-  description: "Creates a new pledge record linked to a campaign, validating against the credits ledger balance.",
+  description: "Creates a new pledge record linking a contributor's credit commitment to an active fund campaign.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     pledgerId: reqStr(),
-    pledgeAmountCredits: reqInt(),
+    amountCredits: reqDbl(),
     pledgeSource: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -378,13 +488,13 @@ export const actionApproveDisbursement = defineCreateObjectAction({
   objectType: objDisbursementRequest,
   apiName: "approve-disbursement",
   displayName: "Approve Disbursement",
-  description: "Approves a pending disbursement request after eligibility rule evaluation, triggering credit transfer.",
+  description: "Approves a pending disbursement request after eligibility rule validation, recording the approval timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     requesterId: reqStr(),
-    requestedAmountCredits: reqInt(),
-    reviewStatus: reqStr(),
+    requestedAmount: reqDbl(),
+    purposeDescription: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -397,32 +507,13 @@ export const actionRejectDisbursement = defineCreateObjectAction({
   objectType: objDisbursementRequest,
   apiName: "reject-disbursement",
   displayName: "Reject Disbursement",
-  description: "Rejects a pending disbursement request with a reason code, recording the decision in the audit trail.",
+  description: "Rejects a pending disbursement request with reason, preventing credit outflow.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     requesterId: reqStr(),
-    requestedAmountCredits: reqInt(),
-    reviewStatus: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCloseFundCampaign = defineCreateObjectAction({
-  objectType: objFundCampaign,
-  apiName: "close-fund-campaign",
-  displayName: "Close Fund Campaign",
-  description: "Closes an active campaign, preventing new pledges and finalizing remaining disbursements.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    campaignTitle: reqStr(),
-    cofogClassification: reqStr(),
-    isicRev5Code: reqStr(),
+    requestedAmount: reqDbl(),
+    purposeDescription: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -435,13 +526,32 @@ export const actionActivateFundDestination = defineCreateObjectAction({
   objectType: objFundDestination,
   apiName: "activate-fund-destination",
   displayName: "Activate Fund Destination",
-  description: "Enables a fund destination to receive auto-routed credit allocations from the credits ledger.",
+  description: "Activates a fund destination to receive auto-routed allocations from the common fund pool.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     destinationName: reqStr(),
     allocationPercentage: reqDbl(),
     isActive: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCloseFundCampaign = defineCreateObjectAction({
+  objectType: objFundCampaign,
+  apiName: "close-fund-campaign",
+  displayName: "Close Fund Campaign",
+  description: "Closes an active campaign, preventing new pledges and triggering final settlement of outstanding disbursements.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    campaignName: reqStr(),
+    cofogCode: reqStr(),
+    isicCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

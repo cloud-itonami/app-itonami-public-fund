@@ -17,24 +17,39 @@ import type {
 
 export namespace PledgeRecord {
   export type PropertyKeys =
+    | 'amountCredits'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isConfirmed'
-    | 'pledgeAmountCredits'
+    | 'ontologyVerificationState'
+    | 'pledgedAt'
     | 'pledgerId'
     | 'pledgeSource'
-    | 'pledgeTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly campaign: $SingleLinkAccessor<FundCampaign>;
+    readonly fundCampaign: $SingleLinkAccessor<FundCampaign>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AmountCredits'
+     */
+    readonly amountCredits: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +89,15 @@ export namespace PledgeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PledgeAmountCredits'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pledgeAmountCredits: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PledgedAt'
+     */
+    readonly pledgedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +113,9 @@ export namespace PledgeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PledgeTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly pledgeTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface PledgeRecord extends $ObjectTypeDefinition {
     strictProps: PledgeRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PledgeRecord';
-    description: 'An individual credit pledge by a contributor, including direct pledges and auto-routed 10% allocation from credits spend.';
+    description: 'An individual pledge of credits by a contributor toward a fund campaign, including direct pledges and auto-routed 10% allocations.';
     displayName: 'Pledge Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,30 @@ export interface PledgeRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      campaign: $ObjectMetadata.Link<FundCampaign, false>;
+      fundCampaign: $ObjectMetadata.Link<FundCampaign, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AmountCredits'
+       */
+      amountCredits: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +230,15 @@ export interface PledgeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PledgeAmountCredits'
+       *   display name: 'OntologyVerificationState'
        */
-      pledgeAmountCredits: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PledgedAt'
+       */
+      pledgedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +254,9 @@ export interface PledgeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PledgeTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      pledgeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

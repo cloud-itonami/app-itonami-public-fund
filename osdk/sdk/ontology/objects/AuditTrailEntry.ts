@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FundCampaign } from './FundCampaign.js';
+import type { DisbursementRequest } from './DisbursementRequest.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +17,44 @@ import type {
 
 export namespace AuditTrailEntry {
   export type PropertyKeys =
+    | 'actionType'
     | 'actorId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'eventTimestamp'
-    | 'eventType'
     | 'executionMode'
     | 'governanceStatus'
-    | 'payloadHash'
+    | 'occurredAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetEntityId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly campaign: $SingleLinkAccessor<FundCampaign>;
+    readonly disbursementRequest: $SingleLinkAccessor<DisbursementRequest>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'ActionType'
+     */
+    readonly actionType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ActorId'
      */
     readonly actorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,18 +76,6 @@ export namespace AuditTrailEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EventTimestamp'
-     */
-    readonly eventTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EventType'
-     */
-    readonly eventType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -85,9 +88,27 @@ export namespace AuditTrailEntry {
     /**
      *   property status: active
      *
-     *   display name: 'PayloadHash'
+     *   display name: 'OccurredAt'
      */
-    readonly payloadHash: $PropType['string'] | undefined;
+    readonly occurredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetEntityId'
+     */
+    readonly targetEntityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface AuditTrailEntry extends $ObjectTypeDefinition {
     strictProps: AuditTrailEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AuditTrailEntry';
-    description: 'An immutable record of state transitions and actions within the fund lifecycle, supporting public dashboard transparency.';
+    description: 'An immutable record of state transitions and actions performed on fund campaign artifacts, supporting public dashboard transparency.';
     displayName: 'Audit Trail Entry';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface AuditTrailEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      campaign: $ObjectMetadata.Link<FundCampaign, false>;
+      disbursementRequest: $ObjectMetadata.Link<DisbursementRequest, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,21 @@ export interface AuditTrailEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ActionType'
+       */
+      actionType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ActorId'
        */
       actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,18 +211,6 @@ export interface AuditTrailEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EventTimestamp'
-       */
-      eventTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EventType'
-       */
-      eventType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -202,9 +223,27 @@ export interface AuditTrailEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PayloadHash'
+       *   display name: 'OccurredAt'
        */
-      payloadHash: $PropertyDef<'string', 'nullable', 'single'>;
+      occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetEntityId'
+       */
+      targetEntityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
